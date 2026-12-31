@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="xmlsorter-build" content="2026-12-30 15:22">
+<meta name="xmlsorter-build" content="2026-12-31 17:24">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XML Sorter</title>
 <style>
@@ -19,18 +19,22 @@
 html{color-scheme:light dark}
 body{margin:0;background:var(--ground);color:var(--text);font:14px/1.45 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 /* highlighter: the one way to say "selected" and "do this". Band + pen line + weight, so it reads without colour. */
-.hlb,.seg button.on,.jobs button.on,#thMode button.on{color:var(--on-hl);font-weight:600;background:linear-gradient(var(--hl),var(--hl)) 0 0/100% calc(100% - 2px) no-repeat,linear-gradient(var(--hl-rule),var(--hl-rule)) 0 100%/100% 2px no-repeat}
+.hlb,.seg button.on,.jobs button.on{color:var(--text);font-weight:600;background:none;box-shadow:inset 0 -2px 0 var(--hl)}
 /* header: mark, name, what is open; one strong rule under it */
 header{display:flex;align-items:center;gap:22px;padding:14px 32px;border-bottom:1px solid var(--line);position:relative;z-index:3;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
-.mark{width:28px;height:28px;background:var(--hl);color:var(--on-hl);display:grid;place-items:center;flex:none;box-shadow:inset 0 -2px 0 var(--on-hl)}
+.mark{width:28px;height:28px;color:var(--hl);display:grid;place-items:center;flex:none}
 h1{font:700 20px var(--cond);margin:0}
 header p{margin:0;color:var(--quiet);font-size:13.5px}
 header p small{color:var(--quiet)}
 #badge{width:34px;height:34px;object-fit:contain;display:none}
 #badge.on{display:block}
 #badge.flag{width:36px;height:24px;box-shadow:0 0 0 1px var(--line)}
-#wm{display:none}
+#wm{position:fixed;right:3vw;bottom:-6vh;width:min(46vw,620px);height:min(46vw,620px);background:center/contain no-repeat;opacity:.07;pointer-events:none;z-index:0;filter:saturate(.9)}#wm.flag{opacity:.05}
+main,header{position:relative;z-index:1}
+body{background:var(--ground)}
+header{background:transparent}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--stripe,none)}
 #themeBtn{margin-left:auto}
 /* page: the work in the middle, choices in the right margin */
 main{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:0 40px;padding:24px 32px 56px;align-items:start;max-width:1560px;margin:0 auto}
@@ -50,7 +54,7 @@ select,input[type=text],input[type=number]{background:var(--ground);border:0;bor
 select:focus,input:focus,button:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
 button{background:none;border:0;border-bottom:1px solid var(--text);border-radius:0;padding:2px 0 1px;cursor:pointer;font-weight:500;white-space:nowrap}
 button:hover{color:var(--pen);border-bottom-color:var(--pen)}
-button.primary{background:var(--hl);color:var(--on-hl);border:0;box-shadow:inset 0 -2px 0 var(--on-hl);padding:7px 14px 8px;font-weight:700}
+button.primary{background:var(--hl);color:var(--on-hl);border:0;border-radius:4px;padding:8px 16px;font-weight:600}
 button.primary:hover{color:var(--on-hl)}
 button.x{border:0;padding:2px 4px;color:var(--quiet)}
 button:disabled{opacity:.45;cursor:default}
@@ -59,7 +63,7 @@ button:disabled{opacity:.45;cursor:default}
 /* segmented choice: words in a line, the chosen one highlighted */
 .seg{display:flex;flex-wrap:wrap;gap:4px 16px}.seg button{white-space:nowrap}
 .seg button{border:0;padding:1px 3px 0;margin:0 -3px;color:var(--quiet);font-weight:400;line-height:24px}
-.seg button.on{color:var(--on-hl)}
+.seg button.on{color:var(--text)}
 .cats{display:flex;flex-direction:column}
 .cats div{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13.5px;border-bottom:1px solid var(--line-soft)}
 .cats div span{flex:1}
@@ -83,9 +87,9 @@ button:disabled{opacity:.45;cursor:default}
 input[type=color]{width:30px;height:24px;border:1px solid var(--line);padding:1px;background:var(--ground);cursor:pointer}
 .sw{display:inline-flex;overflow:hidden;box-shadow:0 0 0 1px var(--line);cursor:pointer;vertical-align:middle}
 .sw i{width:9px;height:14px;display:block}
-.sw.one{width:13px;height:13px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.28)}.sw.one:hover{box-shadow:0 0 0 2px var(--hl)}
+.sw.one{width:13px;height:13px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.28)}.sw.one:hover{box-shadow:0 0 0 2px var(--text)}
 .colrow[data-c]{gap:5px;flex-wrap:nowrap;align-items:center}.colrow[data-c] input[type=color]{margin-right:6px;flex:none}
-button.on-hl{border:0;padding:1px 3px 0;color:var(--on-hl);font-weight:600;background:linear-gradient(var(--hl),var(--hl)) 0 0/100% calc(100% - 2px) no-repeat,linear-gradient(var(--hl-rule),var(--hl-rule)) 0 100%/100% 2px no-repeat}
+button.on-hl{border:0;padding:1px 0 0;color:var(--text);font-weight:600;background:none;box-shadow:inset 0 -2px 0 var(--hl)}
 .check{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13.5px}
 .check input{margin-top:3px;accent-color:var(--text)}
 .check small{display:block;color:var(--quiet);font-size:12.5px}
@@ -149,7 +153,7 @@ textarea{width:100%;font:12px/1.45 ui-monospace,Menlo,monospace;color:inherit;ba
 #themePanel.open{display:block}
 .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:2px 8px;max-height:260px;overflow:auto;padding:2px}
 .presets button{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:400;padding:4px 3px;text-align:left;white-space:nowrap;overflow:hidden;border:0}
-.presets button.on{font-weight:600;background:linear-gradient(var(--hl),var(--hl)) 0 0/100% calc(100% - 2px) no-repeat,linear-gradient(var(--hl-rule),var(--hl-rule)) 0 100%/100% 2px no-repeat;color:var(--on-hl)}
+.presets button.on{color:var(--text);font-weight:600;background:none;box-shadow:inset 0 -2px 0 var(--hl)}
 .presets img{width:22px;height:22px;object-fit:contain;flex:none}
 .presets img.flag{height:15px}
 .cols{display:flex;gap:8px;align-items:center}
@@ -159,7 +163,7 @@ textarea{width:100%;font:12px/1.45 ui-monospace,Menlo,monospace;color:inherit;ba
 </head>
 <body>
 <div id="wm"></div>
-<header><div class="brand"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="11" height="2.6" fill="currentColor"/><rect x="2" y="10.7" width="9" height="2.6" fill="currentColor"/><rect x="2" y="16.4" width="7" height="2.6" fill="currentColor" opacity=".5"/><path d="M18 3.5v17M15 6.5l3-3 3 3M15 17.5l3 3 3-3" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><h1>XML Sorter</h1></div><img id="badge" alt=""><p>Drop Sportscode XMLs and get them back sorted your way. Everything runs on this Mac, offline. <small id="buildVer" style="color:var(--muted)"></small></p>
+<header><div class="brand"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="11" height="2.6" fill="currentColor"/><rect x="2" y="10.7" width="9" height="2.6" fill="currentColor"/><rect x="2" y="16.4" width="7" height="2.6" fill="currentColor" opacity=".5"/><path d="M18 3.5v17M15 6.5l3-3 3 3M15 17.5l3 3 3-3" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><h1>XML Sorter</h1></div><img id="badge" alt=""><p><small id="buildVer"></small></p>
 <button id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel">Theme</button>
 <div id="themePanel" class="card" role="dialog" aria-label="Theme">
   <h2>Team theme</h2>
@@ -183,7 +187,6 @@ textarea{width:100%;font:12px/1.45 ui-monospace,Menlo,monospace;color:inherit;ba
     <div class="jobs" id="jobs"></div>
     <div id="alerts"></div>
     <div class="tablewrap"><table id="preview"><thead><tr><th>Category</th><th></th><th>Row · drag to move</th><th>Goes in</th><th>Move</th><th style="text-align:right">Clips</th></tr></thead><tbody></tbody></table></div>
-    <p class="note">Drag a row (or use ↑ ↓) to put it exactly where you want; your order is remembered. Change "Goes in" to move a row into another category, for both teams, next time too.</p>
   </div>
   <div class="card" id="orderCard">
     <h2>Your order and templates</h2>
@@ -235,7 +238,7 @@ textarea{width:100%;font:12px/1.45 ui-monospace,Menlo,monospace;color:inherit;ba
 <section class="margin">
   <div class="card">
     <h2>Files</h2>
-    <div id="drop" tabindex="0"><strong>Drop files here</strong><span>Sportscode / StatsBomb XML, Opta F24 + F7, raw tracking (.jsonl or .zip), tracking physical files. Or click to choose.</span></div>
+    <div id="drop" tabindex="0"><strong>Drop files here</strong><span>XML · Opta · tracking — or click</span></div>
     <input type="file" id="pick" multiple hidden>
     <ul class="files" id="files"></ul>
   </div>
@@ -255,7 +258,7 @@ textarea{width:100%;font:12px/1.45 ui-monospace,Menlo,monospace;color:inherit;ba
     <h2 style="margin-top:16px">Kick-offs</h2>
     <div id="koInfo" class="note"></div>
     <div class="ko"><input type="text" id="ko1" placeholder="1st half (s or mm:ss)"><input type="text" id="ko2" placeholder="2nd half"></div>
-    <div class="note">Only needed when a file has no kick-off clips, or to say where the 2nd half starts. Clip timings are never changed.</div>
+    <div class="note">Only if the file has no kick-off clips.</div>
     <h2 style="margin-top:16px">Make</h2>
     <label class="check"><input type="checkbox" id="o_full"><span>Sorted match file</span></label>
     <label class="check"><input type="checkbox" id="o_halves"><span>Also split into 1st and 2nd half<small>Cut at the 2nd-half kick-off. Applies to the match file and player files.</small></span></label>
@@ -2903,7 +2906,7 @@ function renderPreview() {
   if (jobs.length > 1) jobs.forEach((j, i) => jb.append(h("button", { class: i === curJob ? "on" : "", onclick: () => { curJob = i; renderPreview(); renderOutputs([]); renderRowPicker(); renderOrderCard(); } }, j.file.name)));
   const j = jobs[curJob], tb = $("#preview tbody"); tb.innerHTML = "";
   $("#alerts").innerHTML = "";
-  if (!j) { tb.append(h("tr", {}, h("td", { colspan: 6, class: "empty" }, "The sorted row order shows here. Kick-offs go on top, then set plays, then each team's Build-Up, Attack, Defending and Transitions."))); return; }
+  if (!j) { tb.append(h("tr", {}, h("td", { colspan: 6, class: "empty" }, "Rows appear here once you drop a match."))); return; }
   for (const a of j.alerts) $("#alerts").append(h("div", { class: "alert" }, a));
   if (!j.report) return;
   const rows = j.report.rows;
@@ -3350,16 +3353,22 @@ renderSettings(); run();
   function apply() {
     const dark = true; // dark only
     root.setAttribute("data-theme", "dark");
-    const base = dark ? "#101412" : "#f6f7f5", card = dark ? "#181e1b" : "#ffffff";
+    const base = "#16181b", card = "#1f2226";
     // accent: the first team colour that stands out on the page (black on a dark page falls through to the next)
-    const acc = T.c.find(c => contrast(c, card) >= 3) || (dark ? "#2fa865" : "#007133");
+    // accent = the team's own main colour (skipping plain black/white), lifted until it reads on the dark page
+    const base0 = T.c.find(c => lum(c) > 0.004 && lum(c) < 0.85) || "#2fa865";
+    let acc = base0;
+    for (let k = 0.85; contrast(acc, card) < 3.6 && k > 0; k -= 0.08) acc = mix(base0, "#ffffff", k);
     const st = root.style;
     // Margin notes: team colours are data, not chrome. Keep them as --team-* for anything that marks the team itself.
     st.setProperty("--team-1", T.c[0]); st.setProperty("--team-2", T.c[1]); st.setProperty("--team-3", T.c[2]); st.setProperty("--team-ink", acc);
+    st.setProperty("--hl", acc); st.setProperty("--on-hl", contrast(acc, "#ffffff") >= 3 ? "#ffffff" : "#111111");
+    st.setProperty("--ground", mix(T.c[0], base, 0.07));
+    st.setProperty("--stripe", `linear-gradient(90deg,${T.c[0]} 0 33.3%,${T.c[1]} 33.3% 66.6%,${T.c[2]} 66.6%)`);
     const p = PRESETS.find(x => x.name === T.team), logo = logos[T.team], flag = p ? flagSvg(p.f) : null;
     const b = $id("badge"), wm = $id("wm"), src = logo || flag;
     if (src) { b.src = src; b.classList.add("on"); b.classList.toggle("flag", !logo); b.title = T.team; } else { b.removeAttribute("src"); b.classList.remove("on"); }
-    wm.style.backgroundImage = logo ? `url(${logo})` : "none";
+    wm.style.backgroundImage = logo ? `url("${logo}")` : "none";
     [$id("thC1").value, $id("thC2").value, $id("thC3").value] = T.c;
     $id("thAuto").checked = !!T.auto;
     $id("thTeam").textContent = T.team ? T.team : "Custom colours";
